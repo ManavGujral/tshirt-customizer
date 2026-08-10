@@ -32,7 +32,10 @@ export default function Canvas() {
     });
     
     setCanvas(canvas);
-    loadShirt(canvas, "front");
+    loadShirt(canvas, "front", () => {
+      // Save initial blank state to history once loaded
+      save(canvas);
+    });
 
     const updateUI = () => {
       setActiveObject(canvas.getActiveObject());
@@ -42,9 +45,11 @@ export default function Canvas() {
     canvas.on("selection:created", updateUI);
     canvas.on("selection:cleared", updateUI);
     canvas.on("selection:updated", updateUI);
-    canvas.on("object:modified", () => { updateUI(); save(JSON.stringify(canvas)); });
-    canvas.on("object:added", () => { updateUI(); save(JSON.stringify(canvas)); });
-    canvas.on("object:removed", () => { updateUI(); save(JSON.stringify(canvas)); });
+    
+    // Pass canvas instance directly to history save
+    canvas.on("object:modified", () => { updateUI(); save(canvas); });
+    canvas.on("object:added", () => { updateUI(); save(canvas); });
+    canvas.on("object:removed", () => { updateUI(); save(canvas); });
 
     return () => canvas.dispose();
   }, []);

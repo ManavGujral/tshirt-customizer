@@ -4,15 +4,19 @@ import Canvas from "./components/Canvas";
 import RightPanel from "./components/RightPanel";
 import { 
   Undo2, Redo2, ShoppingCart, Monitor, Share, Download, Edit3, 
-  Package, CheckCircle, Share2
+  CheckCircle
 } from "lucide-react";
 import { useCanvas } from "./store/useCanvas";
 import { useHistory } from "./store/history";
+import { useCart } from "./store/useCart";
 
 export default function App() {
   const canvas = useCanvas((s) => s.canvas);
   const undo = useHistory((s) => s.undo);
   const redo = useHistory((s) => s.redo);
+  
+  const cartItems = useCart((s) => s.cartItems);
+  const addToCart = useCart((s) => s.addToCart);
   
   const [mode, setMode] = useState("design");
 
@@ -26,7 +30,7 @@ export default function App() {
 
   const handleDownloadImage = () => {
     if (!canvas) return;
-    canvas.discardActiveObject(); // Clear selection boxes before downloading
+    canvas.discardActiveObject(); 
     canvas.renderAll();
     
     const dataURL = canvas.toDataURL({ format: "png", quality: 1 });
@@ -45,6 +49,16 @@ export default function App() {
     } else {
       alert("Link copied to clipboard!");
     }
+  };
+
+  const handleAddToCart = () => {
+    const newItem = {
+      id: Date.now(),
+      name: "Customized T-Shirt",
+      timestamp: new Date().toLocaleTimeString(),
+    };
+    addToCart(newItem);
+    alert("Custom T-shirt added to cart successfully!");
   };
 
   return (
@@ -81,7 +95,7 @@ export default function App() {
             <Redo2 onClick={() => redo(canvas)} className="cursor-pointer hover:text-white transition active:scale-95" size={20} />
           </div>
           <button className="flex items-center gap-2 bg-[#2A2A2A] border border-gray-600 hover:border-white px-4 py-1.5 rounded text-sm transition">
-            <ShoppingCart size={16} /> Cart (2)
+            <ShoppingCart size={16} /> Cart ({cartItems.length})
           </button>
         </div>
       </div>
@@ -98,7 +112,6 @@ export default function App() {
       {/* FOOTER */}
       <div className="h-24 bg-[#F8F8F8] text-gray-800 flex items-center justify-between px-10 shrink-0 border-t border-gray-300 z-20">
         <div className="flex gap-12">
-          {/* ... (Keep your existing footer content here) ... */}
            <div className="flex items-center gap-3">
             <CheckCircle className="text-gray-600" size={32} />
             <div>
@@ -107,7 +120,10 @@ export default function App() {
             </div>
           </div>
         </div>
-        <button className="bg-[#1A1A1A] text-white px-8 py-3 rounded flex items-center gap-3 font-bold hover:bg-black transition shadow-lg hover:-translate-y-0.5 active:translate-y-0">
+        <button 
+          onClick={handleAddToCart}
+          className="bg-[#1A1A1A] text-white px-8 py-3 rounded flex items-center gap-3 font-bold hover:bg-black transition shadow-lg hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+        >
           ADD TO CART <ShoppingCart size={20} />
         </button>
       </div>

@@ -19,6 +19,8 @@ export default function App() {
   const addToCart = useCart((s) => s.addToCart);
   
   const [mode, setMode] = useState("design");
+  // New state to manage mobile tabs
+  const [mobileTab, setMobileTab] = useState("canvas"); 
 
   const togglePreview = () => {
     setMode("preview");
@@ -102,18 +104,44 @@ export default function App() {
         </div>
       </div>
 
+      {/* MOBILE NAVIGATION TABS */}
+      <div className="flex md:hidden bg-[#111111] border-b border-[#333] shrink-0 text-sm">
+        <button 
+          onClick={() => setMobileTab("tools")}
+          className={`flex-1 py-3 font-semibold transition ${mobileTab === "tools" ? "bg-[#333] text-white" : "text-gray-400 hover:text-white"}`}
+        >
+          Artwork
+        </button>
+        <button 
+          onClick={() => setMobileTab("canvas")}
+          className={`flex-1 py-3 font-semibold transition ${mobileTab === "canvas" ? "bg-[#333] text-white" : "text-gray-400 hover:text-white"}`}
+        >
+          T-Shirt
+        </button>
+        <button 
+          onClick={() => setMobileTab("edit")}
+          className={`flex-1 py-3 font-semibold transition ${mobileTab === "edit" ? "bg-[#333] text-white" : "text-gray-400 hover:text-white"}`}
+        >
+          Layers
+        </button>
+      </div>
+
       {/* BODY */}
-      <div className="flex flex-col md:flex-row flex-1 overflow-y-auto md:overflow-hidden">
-        <div className="w-full md:w-auto">
+      <div className="flex flex-1 overflow-hidden relative">
+        
+        {/* Sidebar - Shows conditionally on mobile, always on desktop */}
+        <div className={`${mobileTab === 'tools' ? 'flex' : 'hidden'} md:flex w-full md:w-auto h-full overflow-y-auto bg-[#1A1A1A] z-10 md:static absolute inset-0`}>
           <Sidebar />
         </div>
         
-        <div className="flex-1 bg-[#D4D4D4] relative flex items-center justify-center overflow-hidden min-h-[500px] md:min-h-0">
+        {/* Canvas - Shows conditionally on mobile, always on desktop */}
+        <div className={`${mobileTab === 'canvas' ? 'flex' : 'hidden'} md:flex flex-1 bg-[#D4D4D4] relative items-center justify-center overflow-hidden`}>
           <Canvas />
         </div>
         
+        {/* Right Panel - Shows conditionally on mobile, always on desktop */}
         {mode === "design" && (
-          <div className="w-full md:w-auto">
+          <div className={`${mobileTab === 'edit' ? 'flex' : 'hidden'} md:flex w-full md:w-auto h-full overflow-y-auto bg-[#1A1A1A] z-10 md:static absolute inset-0 right-0`}>
             <RightPanel />
           </div>
         )}
@@ -121,7 +149,7 @@ export default function App() {
 
       {/* FOOTER */}
       <div className="h-auto md:h-24 bg-[#F8F8F8] text-gray-800 flex flex-col md:flex-row items-center justify-between p-4 md:px-10 shrink-0 border-t border-gray-300 z-20 gap-4">
-        <div className="flex gap-12">
+        <div className="flex gap-12 hidden md:flex">
            <div className="flex items-center gap-3">
             <CheckCircle className="text-gray-600" size={32} />
             <div>

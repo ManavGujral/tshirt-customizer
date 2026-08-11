@@ -152,26 +152,29 @@ export default function Canvas() {
   };
 
   return (
-    <div className="w-full h-full relative flex items-center justify-center bg-[#1A1A1A] drop-shadow-2xl">
+    <div className="w-full h-full relative flex items-center justify-center bg-[#1A1A1A] drop-shadow-2xl overflow-hidden min-h-[500px] md:min-h-0">
       
-      {/* Editor Box */}
-      <div 
-        ref={containerRef} 
-        className="relative z-10 bg-black rounded-lg shadow-2xl overflow-hidden border border-[#333]" 
-      />
+      {/* Scaling Wrapper for Mobile */}
+      <div className="transform scale-[0.6] sm:scale-75 md:scale-90 lg:scale-100 origin-center transition-transform">
+        {/* Editor Box */}
+        <div 
+          ref={containerRef} 
+          className="relative z-10 bg-black rounded-lg shadow-2xl overflow-hidden border border-[#333]" 
+        />
+      </div>
 
       {/* Floating View Controls */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-[#333333]/90 text-white text-sm rounded-lg flex p-1 shadow-lg z-20">
-        <button onClick={() => switchSide("front")} className={`px-5 py-1.5 rounded-md transition ${view === "front" ? "bg-white text-black font-bold" : "hover:bg-[#444] text-gray-300"}`}>
+      <div className="absolute bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 bg-[#333333]/90 text-white text-sm rounded-lg flex p-1 shadow-lg z-20">
+        <button onClick={() => switchSide("front")} className={`px-4 md:px-5 py-1.5 rounded-md transition ${view === "front" ? "bg-white text-black font-bold" : "hover:bg-[#444] text-gray-300"}`}>
           Front
         </button>
-        <button onClick={() => switchSide("back")} className={`px-5 py-1.5 rounded-md transition ${view === "back" ? "bg-white text-black font-bold" : "hover:bg-[#444] text-gray-300"}`}>
+        <button onClick={() => switchSide("back")} className={`px-4 md:px-5 py-1.5 rounded-md transition ${view === "back" ? "bg-white text-black font-bold" : "hover:bg-[#444] text-gray-300"}`}>
           Back
         </button>
       </div>
 
-      {/* Floating Zoom Controls */}
-      <div className="absolute bottom-8 right-8 bg-[#333333]/90 text-white text-sm rounded-lg flex items-center gap-4 px-4 py-2 shadow-lg z-20">
+      {/* Floating Zoom Controls - Hidden on very small screens to save space */}
+      <div className="hidden sm:flex absolute bottom-8 right-8 bg-[#333333]/90 text-white text-sm rounded-lg items-center gap-4 px-4 py-2 shadow-lg z-20">
         <Minus size={16} className="cursor-pointer hover:text-gray-300" onClick={() => handleZoom(-10)} />
         <span className="w-12 text-center font-medium">{zoom}%</span>
         <Plus size={16} className="cursor-pointer hover:text-gray-300" onClick={() => handleZoom(10)} />
